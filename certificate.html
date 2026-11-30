@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>التحقق من الشهادة | مكتب إنجاز - Enjaz Office</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --blue-primary: #1271d0;
+      --blue-dark: #074f9c;
+      --blue-deep: #053263;
+      --blue-light: #e8f2fc;
+      --blue-soft: #f4f8fd;
+      --white: #ffffff;
+      --text-main: #0f2744;
+      --text-muted: #415368;
+      --border-light: #a1cdfc;
+      --shadow-3d-card: 0 10px 0 #a1cdfc, 0 18px 30px rgba(7, 71, 138, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: "IBM Plex Sans Arabic", sans-serif;
+      background-color: var(--blue-soft);
+      color: var(--text-main);
+      line-height: 1.7;
+      direction: rtl;
+      min-height: 100vh;
+      padding-bottom: 48px;
+    }
+
+    /* شعار المكتب بعرض الشاشة ويتلاشى تدريجياً مع التمرير */
+    .logo-banner-wrap {
+      width: 100%;
+      max-width: 640px;
+      margin: 0 auto 22px;
+      padding: 14px 16px 0;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    .logo-banner-box {
+      width: 100%;
+      border-radius: 22px;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--blue-primary), var(--blue-dark));
+      border: 2px solid var(--border-light);
+      box-shadow: 0 10px 0 #053263, 0 16px 28px rgba(7, 71, 138, 0.16);
+      opacity: var(--logo-opacity, 1);
+      transform: translateY(var(--logo-shift, 0px)) scale(var(--logo-scale, 1));
+      transition: transform 0.08s linear;
+    }
+
+    .logo-banner-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 220px;
+      object-fit: cover;
+    }
+
+    .page-container {
+      width: 92%;
+      max-width: 600px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .block-card {
+      background: linear-gradient(180deg, var(--white) 0%, #f9fcff 100%);
+      border: 2px solid var(--border-light);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: var(--shadow-3d-card);
+    }
+
+    /* الكتلة الأولى: إفادة إتمام دورة تدريبية */
+    .statement-card {
+      text-align: center;
+      padding: 20px 22px;
+      background: linear-gradient(135deg, var(--blue-primary) 0%, var(--blue-dark) 100%);
+      border-color: #2b89e8;
+      box-shadow: 0 9px 0 var(--blue-deep), 0 16px 26px rgba(7, 71, 138, 0.2);
+    }
+
+    .statement-title {
+      font-size: clamp(1.3rem, 4vw, 1.65rem);
+      font-weight: 700;
+      color: var(--white);
+      text-shadow: 0 2px 4px rgba(4, 33, 66, 0.35);
+    }
+
+    /* الكتلة الثانية: بيانات الشهادة */
+    .details-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background-color: var(--blue-soft);
+      border: 1px solid var(--border-light);
+      flex-wrap: wrap;
+    }
+
+    .detail-label {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .detail-value {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--blue-dark);
+      text-align: left;
+    }
+
+    /* الكتلة الثالثة: الأزرار ثلاثية الأبعاد */
+    .actions-card {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-3d {
+      flex: 1 1 180px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--white);
+      background: linear-gradient(180deg, #167ae0 0%, var(--blue-primary) 100%);
+      padding: 12px 20px;
+      border-radius: 14px;
+      border: 1px solid #2b89e8;
+      box-shadow: 0 6px 0 var(--blue-deep), 0 12px 20px rgba(7, 71, 138, 0.25);
+      text-shadow: 0 2px 3px rgba(4, 33, 66, 0.48);
+      transform: translateY(0);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.2s ease;
+      cursor: pointer;
+    }
+
+    .btn-3d:hover {
+      filter: brightness(1.06);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 0 var(--blue-deep), 0 15px 24px rgba(7, 71, 138, 0.3);
+    }
+
+    .btn-3d:active {
+      transform: translateY(5px);
+      box-shadow: 0 1px 0 var(--blue-deep), 0 4px 8px rgba(7, 71, 138, 0.2);
+    }
+
+    .btn-3d-secondary {
+      background: linear-gradient(180deg, #e5f3fe 0%, #eaf3fd 100%);
+      color: var(--blue-dark);
+      border-color: #96c4f9;
+      box-shadow: 0 6px 0 #a1cdfc, 0 12px 20px rgba(7, 71, 138, 0.15);
+      text-shadow: none;
+    }
+
+    .btn-3d-secondary:hover {
+      box-shadow: 0 8px 0 #b8d3f0, 0 15px 24px rgba(7, 71, 138, 0.22);
+    }
+
+    .btn-3d-secondary:active {
+      box-shadow: 0 1px 0 #b8d3f0, 0 4px 8px rgba(7, 71, 138, 0.12);
+    }
+
+    .status-box {
+      text-align: center;
+      padding: 28px 20px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .error-text {
+      color: #b91c1c;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 12px 0;
+      }
+      .logo-banner-wrap {
+        position: static;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .logo-banner-box,
+      .block-card {
+        box-shadow: none;
+      }
+      .actions-card {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- شعار المكتب بعرض الشاشة مع تلاشي الشفافية عند التمرير -->
+  <div class="logo-banner-wrap" id="logoBannerWrap">
+    <div class="logo-banner-box" id="logoBannerBox">
+      <img src="img/الشعار.jpg" alt="شعار مكتب إنجاز Enjaz Office" class="logo-banner-img" />
+    </div>
+  </div>
+
+  <main class="page-container">
+    <!-- حالة التحميل أو الخطأ -->
+    <section id="statusCard" class="block-card status-box">
+      <p id="statusMessage">جاري التحقق من بيانات الشهادة...</p>
+      <div id="errorAction" class="hidden" style="margin-top: 16px;">
+        <a href="index.html" class="btn-3d">العودة إلى الصفحة الرئيسية</a>
+      </div>
+    </section>
+
+    <!-- محتوى الشهادة بعد الجلب -->
+    <div id="certificateContent" class="hidden" style="display: flex; flex-direction: column; gap: 20px;">
+
+      <!-- 1. كتلة إفادة إتمام دورة تدريبية -->
+      <section class="block-card statement-card">
+        <h1 class="statement-title">إفـــادة إتمــام دورة تـدريبيــة</h1>
+      </section>
+
+      <!-- 2. كتلة تفاصيل الشهادة -->
+      <section class="block-card">
+        <div class="details-list">
+          <div class="detail-row">
+            <span class="detail-label">رقم الشهادة</span>
+            <span class="detail-value" id="certIdDisplay" dir="ltr">—</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">اسم المتدرب</span>
+            <span class="detail-value" id="studentNameDisplay">—</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">اسم الكورس</span>
+            <span class="detail-value" id="courseNameDisplay">—</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">مدة الكورس</span>
+            <span class="detail-value" id="courseDurationDisplay">—</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">الجهة المانحة</span>
+            <span class="detail-value">مكتب إنجاز — Enjaz Office</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. كتلة الأزرار السفلية -->
+      <section class="block-card actions-card">
+        <button type="button" id="printBtn" class="btn-3d">طبـاعــة الإفــــادة</button>
+        <a href="index.html" class="btn-3d btn-3d-secondary">الصفحة الرئيسية</a>
+      </section>
+
+    </div>
+  </main>
+
+  <script>
+    // تلاشي شفافية الشعار تدريجياً عند التمرير لأسفل
+    const logoBox = document.getElementById("logoBannerBox");
+    function updateLogoFade() {
+      if (!logoBox) return;
+      const scrollY = window.scrollY || window.pageYOffset || 0;
+      const fadeDistance = 220;
+      const progress = Math.min(Math.max(scrollY / fadeDistance, 0), 1);
+      const opacity = (1 - progress * 0.85).toFixed(2);
+      const shift = (-progress * 18).toFixed(1);
+      const scale = (1 - progress * 0.05).toFixed(3);
+
+      logoBox.style.setProperty("--logo-opacity", opacity);
+      logoBox.style.setProperty("--logo-shift", `${shift}px`);
+      logoBox.style.setProperty("--logo-scale", scale);
+    }
+
+    window.addEventListener("scroll", updateLogoFade, { passive: true });
+    updateLogoFade();
+
+    document.getElementById("printBtn")?.addEventListener("click", () => {
+      window.print();
+    });
+  </script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCqqdnu5aa4Uaq8r__DHMW5VSPGukqz5wQ",
+      authDomain: "enjaz-office.firebaseapp.com",
+      projectId: "enjaz-office",
+      storageBucket: "enjaz-office.firebasestorage.app",
+      messagingSenderId: "624890266558",
+      appId: "1:624890266558:web:de196fd08f22aa7464efef",
+      measurementId: "G-04Y5E3P1BH"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const statusCard = document.getElementById("statusCard");
+    const statusMessage = document.getElementById("statusMessage");
+    const errorAction = document.getElementById("errorAction");
+    const certificateContent = document.getElementById("certificateContent");
+
+    function showError(msg) {
+      statusMessage.textContent = msg;
+      statusMessage.className = "error-text";
+      errorAction.classList.remove("hidden");
+      certificateContent.classList.add("hidden");
+      statusCard.classList.remove("hidden");
+    }
+
+    async function loadCertificate() {
+      const params = new URLSearchParams(window.location.search);
+      const certId = params.get("id")?.trim();
+
+      if (!certId) {
+        showError("لم يتم تحديد رقم الشهادة في الرابط.");
+        return;
+      }
+
+      try {
+        const docRef = doc(db, "certificates", certId);
+        const docSnap = await getDoc(docRef);
+
+        if (!docSnap.exists()) {
+          showError("عذراً، لم يتم العثور على شهادة مطابقة لهذا الرقم.");
+          return;
+        }
+
+        const data = docSnap.data();
+        document.getElementById("certIdDisplay").textContent = data.certificateId || docSnap.id;
+        document.getElementById("studentNameDisplay").textContent = data.studentName || "—";
+        document.getElementById("courseNameDisplay").textContent = data.courseName || "—";
+        document.getElementById("courseDurationDisplay").textContent = data.courseDuration || "—";
+
+        statusCard.classList.add("hidden");
+        certificateContent.classList.remove("hidden");
+      } catch (err) {
+        showError("تعذر الاتصال بقاعدة البيانات حالياً. يرجى المحاولة لاحقاً.");
+      }
+    }
+
+    loadCertificate();
+  </script>
+</body>
+</html>

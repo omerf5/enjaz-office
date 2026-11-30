@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة تحكم الإدارة | مكتب إنجاز - Enjaz Office</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    :root {
+      --blue-primary: #1271d0;
+      --blue-dark: #074f9c;
+      --blue-deep: #053263;
+      --blue-light: #e8f2fc;
+      --blue-soft: #f4f8fd;
+      --white: #ffffff;
+      --text-main: #0f2744;
+      --text-muted: #3b4b5f;
+      --border-light: #d6e6f7;
+      --shadow-3d-card: 0 10px 0 #cfe1f5, 0 18px 30px rgba(7, 71, 138, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: "IBM Plex Sans Arabic", sans-serif;
+      background-color: var(--blue-soft);
+      color: var(--text-main);
+      line-height: 1.7;
+      direction: rtl;
+      min-height: 100vh;
+      padding: 20px 16px 44px;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(135deg, var(--blue-primary), var(--blue-dark));
+      color: var(--white);
+      padding: 16px 22px;
+      border-radius: 18px;
+      margin-bottom: 24px;
+      box-shadow: 0 8px 0 var(--blue-deep), 0 14px 24px rgba(5, 50, 99, 0.22);
+    }
+
+    .topbar h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .card {
+      background: linear-gradient(180deg, var(--white) 0%, #f9fcff 100%);
+      border: 2px solid var(--border-light);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: var(--shadow-3d-card);
+      margin-bottom: 22px;
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--blue-dark);
+      margin-bottom: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.94rem;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    input {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border-light);
+      border-radius: 12px;
+      font-family: "IBM Plex Sans Arabic", sans-serif;
+      font-size: 0.96rem;
+      color: var(--text-main);
+      background-color: var(--white);
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input:focus {
+      border-color: var(--blue-primary);
+      box-shadow: 0 0 0 3px rgba(18, 113, 208, 0.16);
+    }
+
+    .btn-3d {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-family: "IBM Plex Sans Arabic", sans-serif;
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--white);
+      background: linear-gradient(180deg, #167ae0 0%, var(--blue-primary) 100%);
+      padding: 12px 20px;
+      border-radius: 14px;
+      border: 1px solid #2b89e8;
+      box-shadow: 0 6px 0 var(--blue-deep), 0 12px 20px rgba(7, 71, 138, 0.25);
+      text-shadow: 0 2px 3px rgba(4, 33, 66, 0.48);
+      transform: translateY(0);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.2s ease;
+      cursor: pointer;
+    }
+
+    .btn-3d:hover {
+      filter: brightness(1.06);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 0 var(--blue-deep), 0 15px 24px rgba(7, 71, 138, 0.3);
+    }
+
+    .btn-3d:active {
+      transform: translateY(5px);
+      box-shadow: 0 1px 0 var(--blue-deep), 0 4px 8px rgba(7, 71, 138, 0.2);
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 0.86rem;
+      border-radius: 11px;
+    }
+
+    .btn-light-3d {
+      background: linear-gradient(180deg, #ffffff 0%, #eaf3fd 100%);
+      color: var(--blue-dark);
+      border-color: #cfe1f5;
+      box-shadow: 0 4px 0 #b8d3f0, 0 8px 14px rgba(7, 71, 138, 0.14);
+      text-shadow: none;
+    }
+
+    .btn-danger-3d {
+      background: linear-gradient(180deg, #ef4444 0%, #b91c1c 100%);
+      border-color: #f87171;
+      box-shadow: 0 4px 0 #7f1d1d, 0 8px 14px rgba(127, 29, 29, 0.22);
+    }
+
+    .alert {
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .alert-error {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    .result-box {
+      background: var(--blue-soft);
+      border: 2px dashed var(--blue-primary);
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    #qrcode {
+      display: inline-block;
+      background: var(--white);
+      padding: 12px;
+      border-radius: 14px;
+      margin: 14px 0;
+      border: 1px solid var(--border-light);
+    }
+
+    .link-box {
+      background: var(--white);
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-light);
+      font-family: monospace;
+      font-size: 0.86rem;
+      direction: ltr;
+      word-break: break-all;
+      margin-bottom: 14px;
+      color: var(--text-main);
+    }
+
+    .cert-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border-light);
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .cert-item:last-child {
+      border-bottom: none;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="topbar">
+      <h1>مكتب إنجاز — لوحة الإدارة</h1>
+      <button id="logoutBtn" class="btn-3d btn-sm btn-danger-3d hidden">تسجيل الخروج</button>
+    </div>
+
+    <!-- 1. شاشة تسجيل الدخول -->
+    <div id="loginSection" class="card" style="max-width: 450px; margin: 36px auto;">
+      <h2 class="card-title" style="text-align: center;">تسجيل دخول المدير</h2>
+      <div id="loginError" class="alert alert-error hidden"></div>
+      <form id="loginForm">
+        <div class="form-group">
+          <label>البريد الإلكتروني</label>
+          <input type="email" id="adminEmail" required placeholder="admin@example.com" dir="ltr" />
+        </div>
+        <div class="form-group">
+          <label>كلمة المرور</label>
+          <input type="password" id="adminPassword" required placeholder="••••••••" dir="ltr" />
+        </div>
+        <button type="submit" class="btn-3d btn-full" id="loginBtn">دخول</button>
+      </form>
+    </div>
+
+    <!-- 2. لوحة التحكم بعد تسجيل الدخول -->
+    <div id="dashboardSection" class="hidden">
+
+      <div class="card">
+        <h2 class="card-title">+ إصدار شهادة جديدة وتوليد QR</h2>
+        <form id="certForm">
+          <div class="form-group">
+            <label>رقم الشهادة (Document ID)</label>
+            <input type="text" id="certIdInput" required placeholder="مثال: ENJ-2026-002" dir="ltr" />
+          </div>
+
+          <div class="form-group">
+            <label>اسم المتدرب الكامل</label>
+            <input type="text" id="studentNameInput" required placeholder="مثال: عمر فضل المولى" />
+          </div>
+
+          <div class="form-group">
+            <label>اسم الدورة التدريبية</label>
+            <input type="text" id="courseNameInput" required placeholder="مثال: كورس أساسيات الحاسوب" />
+          </div>
+
+          <div class="form-group">
+            <label>مدة الكورس</label>
+            <input type="text" id="courseDurationInput" required placeholder="مثال: من 2026/11/29 إلى 2026/11/30" />
+          </div>
+
+          <button type="submit" class="btn-3d btn-full" id="saveCertBtn">حفظ الشهادة وتوليد الرابط والـ QR</button>
+        </form>
+
+        <div id="generatedResult" class="result-box hidden">
+          <h3 style="color: var(--blue-dark); font-size: 1.05rem;">تم إصدار الشهادة بنجاح</h3>
+          <div id="qrcode"></div>
+          <div class="link-box" id="generatedLink"></div>
+          <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+            <button type="button" id="downloadQrBtn" class="btn-3d btn-sm">تحميل صورة QR (PNG)</button>
+            <button type="button" id="copyLinkBtn" class="btn-3d btn-sm btn-light-3d">نسخ الرابط</button>
+            <a id="openCertBtn" href="#" target="_blank" class="btn-3d btn-sm btn-light-3d">معاينة الشهادة</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">الشهادات المسجلة في النظام</h2>
+        <div id="certsList">جاري تحميل القائمة...</div>
+      </div>
+
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, getDocs, deleteDoc, collection } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCqqdnu5aa4Uaq8r__DHMW5VSPGukqz5wQ",
+      authDomain: "enjaz-office.firebaseapp.com",
+      projectId: "enjaz-office",
+      storageBucket: "enjaz-office.firebasestorage.app",
+      messagingSenderId: "624890266558",
+      appId: "1:624890266558:web:de196fd08f22aa7464efef",
+      measurementId: "G-04Y5E3P1BH"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const loginSection = document.getElementById("loginSection");
+    const dashboardSection = document.getElementById("dashboardSection");
+    const logoutBtn = document.getElementById("logoutBtn");
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        loginSection.classList.add("hidden");
+        dashboardSection.classList.remove("hidden");
+        logoutBtn.classList.remove("hidden");
+        loadCertificates();
+      } else {
+        loginSection.classList.remove("hidden");
+        dashboardSection.classList.add("hidden");
+        logoutBtn.classList.add("hidden");
+      }
+    });
+
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("adminEmail").value.trim();
+      const password = document.getElementById("adminPassword").value;
+      const errBox = document.getElementById("loginError");
+      const btn = document.getElementById("loginBtn");
+
+      errBox.classList.add("hidden");
+      btn.disabled = true;
+      btn.textContent = "جاري الدخول...";
+
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+      } catch (err) {
+        errBox.textContent = "البريد الإلكتروني أو كلمة المرور غير صحيحة.";
+        errBox.classList.remove("hidden");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "دخول";
+      }
+    });
+
+    logoutBtn.addEventListener("click", () => signOut(auth));
+
+    function buildCertificateUrl(certId) {
+      const baseUrl = window.location.href.substring(0, window.location.href.lastIndexOf("/") + 1);
+      return `${baseUrl}certificate.html?id=${encodeURIComponent(certId)}`;
+    }
+
+    function showQrAndLink(certId) {
+      const fullUrl = buildCertificateUrl(certId);
+      const qrContainer = document.getElementById("qrcode");
+      qrContainer.innerHTML = "";
+
+      new QRCode(qrContainer, {
+        text: fullUrl,
+        width: 180,
+        height: 180,
+        colorDark: "#074f9c",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.H
+      });
+
+      document.getElementById("generatedLink").textContent = fullUrl;
+      document.getElementById("openCertBtn").href = fullUrl;
+      document.getElementById("generatedResult").classList.remove("hidden");
+    }
+
+    document.getElementById("certForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const certId = document.getElementById("certIdInput").value.trim();
+      const studentName = document.getElementById("studentNameInput").value.trim();
+      const courseName = document.getElementById("courseNameInput").value.trim();
+      const courseDuration = document.getElementById("courseDurationInput").value.trim();
+      const btn = document.getElementById("saveCertBtn");
+
+      btn.disabled = true;
+      btn.textContent = "جاري الحفظ...";
+
+      try {
+        await setDoc(doc(db, "certificates", certId), {
+          certificateId: certId,
+          studentName,
+          courseName,
+          courseDuration
+        });
+
+        showQrAndLink(certId);
+        document.getElementById("certForm").reset();
+        loadCertificates();
+      } catch (err) {
+        alert("حدث خطأ أثناء الحفظ: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "حفظ الشهادة وتوليد الرابط والـ QR";
+      }
+    });
+
+    document.getElementById("downloadQrBtn").addEventListener("click", () => {
+      const img = document.querySelector("#qrcode img") || document.querySelector("#qrcode canvas");
+      if (!img) return;
+      const dataUrl = img.tagName === "CANVAS" ? img.toDataURL("image/png") : img.src;
+      const a = document.createElement("a");
+      a.href = dataUrl;
+      a.download = "certificate-qr.png";
+      a.click();
+    });
+
+    document.getElementById("copyLinkBtn").addEventListener("click", () => {
+      const link = document.getElementById("generatedLink").textContent;
+      navigator.clipboard.writeText(link);
+      alert("تم نسخ رابط الشهادة.");
+    });
+
+    async function loadCertificates() {
+      const listEl = document.getElementById("certsList");
+      try {
+        const snapshot = await getDocs(collection(db, "certificates"));
+        if (snapshot.empty) {
+          listEl.innerHTML = "<p style='color: var(--text-muted);'>لا توجد شهادات مسجلة بعد.</p>";
+          return;
+        }
+
+        listEl.innerHTML = "";
+        snapshot.forEach((docSnap) => {
+          const d = docSnap.data();
+          const item = document.createElement("div");
+          item.className = "cert-item";
+          item.innerHTML = `
+            <div>
+              <strong style="color: var(--blue-dark);">${d.studentName}</strong>
+              <div style="font-size: 0.86rem; color: var(--text-muted);">${d.courseName} • <span dir="ltr">${docSnap.id}</span></div>
+            </div>
+            <div style="display: flex; gap: 8px;">
+              <button class="btn-3d btn-sm btn-light-3d qr-btn">QR</button>
+              <button class="btn-3d btn-sm btn-danger-3d del-btn">حذف</button>
+            </div>
+          `;
+
+          item.querySelector(".qr-btn").addEventListener("click", () => {
+            showQrAndLink(docSnap.id);
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          });
+
+          item.querySelector(".del-btn").addEventListener("click", async () => {
+            if (confirm(`هل تريد حذف شهادة ${d.studentName} (${docSnap.id})؟`)) {
+              await deleteDoc(doc(db, "certificates", docSnap.id));
+              loadCertificates();
+            }
+          });
+
+          listEl.appendChild(item);
+        });
+      } catch (err) {
+        listEl.innerHTML = "<p style='color: #b91c1c;'>تعذر تحميل الشهادات.</p>";
+      }
+    }
+  </script>
+</body>
+</html>
