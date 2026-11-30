@@ -19,9 +19,9 @@
       --blue-soft: #f4f8fd;
       --white: #ffffff;
       --text-main: #0f2744;
-      --text-muted: #415368;
-      --border-light: #a1cdfc;
-      --shadow-3d-card: 0 10px 0 #a1cdfc, 0 18px 30px rgba(7, 71, 138, 0.12);
+      --text-muted: #3b4b5f;
+      --border-light: #d6e6f7;
+      --shadow-3d-card: 0 10px 0 #cfe1f5, 0 18px 30px rgba(7, 71, 138, 0.12);
     }
 
     * {
@@ -41,16 +41,12 @@
       padding-bottom: 48px;
     }
 
-    /* شعار المكتب بعرض الشاشة ويتلاشى تدريجياً مع التمرير */
+    /* شعار المكتب بعرض الشاشة ثابت وواضح ويتحرك بشكل طبيعي مع التمرير */
     .logo-banner-wrap {
       width: 100%;
       max-width: 640px;
       margin: 0 auto 22px;
       padding: 14px 16px 0;
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      pointer-events: none;
     }
 
     .logo-banner-box {
@@ -59,10 +55,8 @@
       overflow: hidden;
       background: linear-gradient(135deg, var(--blue-primary), var(--blue-dark));
       border: 2px solid var(--border-light);
-      box-shadow: 0 10px 0 #053263, 0 16px 28px rgba(7, 71, 138, 0.16);
-      opacity: var(--logo-opacity, 1);
-      transform: translateY(var(--logo-shift, 0px)) scale(var(--logo-scale, 1));
-      transition: transform 0.08s linear;
+      box-shadow: 0 10px 0 #cfe1f5, 0 16px 28px rgba(7, 71, 138, 0.16);
+      opacity: 1;
     }
 
     .logo-banner-img {
@@ -71,6 +65,7 @@
       height: auto;
       max-height: 220px;
       object-fit: cover;
+      opacity: 1;
     }
 
     .page-container {
@@ -180,10 +175,10 @@
     }
 
     .btn-3d-secondary {
-      background: linear-gradient(180deg, #e5f3fe 0%, #eaf3fd 100%);
+      background: linear-gradient(180deg, #ffffff 0%, #eaf3fd 100%);
       color: var(--blue-dark);
-      border-color: #96c4f9;
-      box-shadow: 0 6px 0 #a1cdfc, 0 12px 20px rgba(7, 71, 138, 0.15);
+      border-color: #cfe1f5;
+      box-shadow: 0 6px 0 #b8d3f0, 0 12px 20px rgba(7, 71, 138, 0.15);
       text-shadow: none;
     }
 
@@ -217,11 +212,6 @@
         background: #ffffff;
         padding: 12px 0;
       }
-      .logo-banner-wrap {
-        position: static;
-        opacity: 1 !important;
-        transform: none !important;
-      }
       .logo-banner-box,
       .block-card {
         box-shadow: none;
@@ -234,9 +224,9 @@
 </head>
 <body>
 
-  <!-- شعار المكتب بعرض الشاشة مع تلاشي الشفافية عند التمرير -->
-  <div class="logo-banner-wrap" id="logoBannerWrap">
-    <div class="logo-banner-box" id="logoBannerBox">
+  <!-- شعار المكتب بعرض الشاشة ثابت وواضح -->
+  <div class="logo-banner-wrap">
+    <div class="logo-banner-box">
       <img src="img/الشعار.jpg" alt="شعار مكتب إنجاز Enjaz Office" class="logo-banner-img" />
     </div>
   </div>
@@ -255,7 +245,7 @@
 
       <!-- 1. كتلة إفادة إتمام دورة تدريبية -->
       <section class="block-card statement-card">
-        <h1 class="statement-title">إفـــادة إتمــام دورة تـدريبيــة</h1>
+        <h1 class="statement-title">إفادة إتمام دورة تدريبية</h1>
       </section>
 
       <!-- 2. كتلة تفاصيل الشهادة -->
@@ -270,7 +260,7 @@
             <span class="detail-value" id="studentNameDisplay">—</span>
           </div>
           <div class="detail-row">
-            <span class="detail-label">اسم الكورس</span>
+            <span class="detail-label">اسم الدورة</span>
             <span class="detail-value" id="courseNameDisplay">—</span>
           </div>
           <div class="detail-row">
@@ -286,7 +276,7 @@
 
       <!-- 3. كتلة الأزرار السفلية -->
       <section class="block-card actions-card">
-        <button type="button" id="printBtn" class="btn-3d">طبـاعــة الإفــــادة</button>
+        <button type="button" id="printBtn" class="btn-3d">طباعة الشهادة</button>
         <a href="index.html" class="btn-3d btn-3d-secondary">الصفحة الرئيسية</a>
       </section>
 
@@ -294,25 +284,6 @@
   </main>
 
   <script>
-    // تلاشي شفافية الشعار تدريجياً عند التمرير لأسفل
-    const logoBox = document.getElementById("logoBannerBox");
-    function updateLogoFade() {
-      if (!logoBox) return;
-      const scrollY = window.scrollY || window.pageYOffset || 0;
-      const fadeDistance = 220;
-      const progress = Math.min(Math.max(scrollY / fadeDistance, 0), 1);
-      const opacity = (1 - progress * 0.85).toFixed(2);
-      const shift = (-progress * 18).toFixed(1);
-      const scale = (1 - progress * 0.05).toFixed(3);
-
-      logoBox.style.setProperty("--logo-opacity", opacity);
-      logoBox.style.setProperty("--logo-shift", `${shift}px`);
-      logoBox.style.setProperty("--logo-scale", scale);
-    }
-
-    window.addEventListener("scroll", updateLogoFade, { passive: true });
-    updateLogoFade();
-
     document.getElementById("printBtn")?.addEventListener("click", () => {
       window.print();
     });
